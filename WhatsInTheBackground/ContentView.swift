@@ -106,6 +106,11 @@ struct ContentView: View {
                 // User processes
                 userProcessesSection
 
+                // Stuck processes section
+                if !viewModel.filteredStuckProcesses.isEmpty {
+                    stuckProcessesSection
+                }
+
                 // System processes section
                 if !viewModel.systemProcesses.isEmpty {
                     systemProcessesSection
@@ -139,6 +144,24 @@ struct ContentView: View {
                     onKill: { process in viewModel.killProcess(process) },
                     onForceKill: { process in viewModel.forceKillProcess(process) },
                     onHide: { process in viewModel.hideProcess(process) }
+                )
+            }
+        }
+    }
+
+    private var stuckProcessesSection: some View {
+        CollapsibleSection(
+            title: "Stuck",
+            icon: "exclamationmark.triangle.fill",
+            count: viewModel.stuckProcessCount,
+            isCollapsed: $viewModel.stuckSectionCollapsed,
+            color: .red
+        ) {
+            ForEach(viewModel.filteredStuckProcesses) { process in
+                ProcessRowView(
+                    process: process,
+                    onKill: { viewModel.killProcess(process) },
+                    onForceKill: { viewModel.forceKillProcess(process) }
                 )
             }
         }

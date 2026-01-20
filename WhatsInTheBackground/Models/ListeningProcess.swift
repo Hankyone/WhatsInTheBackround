@@ -1,6 +1,11 @@
 import Foundation
 import AppKit
 
+enum ProcessType: String, CaseIterable {
+    case listeningOnPort = "Listening"
+    case stuck = "Stuck"
+}
+
 struct ListeningPort: Identifiable, Hashable {
     let id = UUID()
     let port: Int
@@ -58,6 +63,35 @@ struct ListeningProcess: Identifiable {
     let workingDirectory: String?
     let parentProcess: ParentProcess?
     var ports: [ListeningPort]
+    let processType: ProcessType
+    let state: String?
+    let startTime: String?
+
+    init(
+        pid: Int32,
+        name: String,
+        user: String,
+        executablePath: String?,
+        commandLine: String?,
+        workingDirectory: String?,
+        parentProcess: ParentProcess?,
+        ports: [ListeningPort],
+        processType: ProcessType = .listeningOnPort,
+        state: String? = nil,
+        startTime: String? = nil
+    ) {
+        self.pid = pid
+        self.name = name
+        self.user = user
+        self.executablePath = executablePath
+        self.commandLine = commandLine
+        self.workingDirectory = workingDirectory
+        self.parentProcess = parentProcess
+        self.ports = ports
+        self.processType = processType
+        self.state = state
+        self.startTime = startTime
+    }
 
     var icon: NSImage {
         if let path = executablePath {
@@ -94,7 +128,22 @@ struct ListeningProcess: Identifiable {
     }
 
     var portsSummary: String {
-        ports.map { String($0.port) }.joined(separator: ", ")
+        if ports.isEmpty {
+            return processType == .stuck ? "Stuck" : "None"
+        }
+        return ports.map { String($0.port) }.joined(separator: ", ")
+    }
+
+    var stateDescription: String? {
+        guard let state = state else { return nil }
+        switch state {
+        case _ where state.hasPrefix("U"):
+            return "Uninterruptible (\(state))"
+        case _ where state.hasPrefix("Z"):
+            return "Zombie (\(state))"
+        default:
+            return state
+        }
     }
 
     var isSystemProcess: Bool {

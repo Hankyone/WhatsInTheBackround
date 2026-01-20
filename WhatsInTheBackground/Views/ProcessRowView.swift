@@ -39,7 +39,11 @@ struct ProcessRowView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("PID: \(process.pid)\nPorts: \(process.portsSummary)")
+            if process.processType == .stuck {
+                Text("PID: \(process.pid)\nState: \(process.stateDescription ?? process.state ?? "Unknown")")
+            } else {
+                Text("PID: \(process.pid)\nPorts: \(process.portsSummary)")
+            }
         }
     }
 
@@ -90,7 +94,11 @@ struct ProcessRowView: View {
 
             Spacer()
 
-            PortBadgeList(ports: process.ports)
+            if process.processType == .stuck {
+                StuckBadge(state: process.state, startTime: process.startTime)
+            } else {
+                PortBadgeList(ports: process.ports)
+            }
 
             if isHovering {
                 HStack(spacing: 8) {
@@ -142,6 +150,10 @@ struct ProcessRowView: View {
                 DetailRow(icon: "arrow.turn.up.left", label: "Parent", value: "\(parent.displayName) (PID: \(parent.pid))")
             }
 
+            if process.processType == .stuck, let stateDesc = process.stateDescription {
+                DetailRow(icon: "exclamationmark.triangle", label: "State", value: stateDesc)
+            }
+
             HStack(spacing: 4) {
                 Image(systemName: "person")
                     .font(.caption)
@@ -178,5 +190,42 @@ struct DetailRow: View {
                 .truncationMode(.middle)
                 .textSelection(.enabled)
         }
+    }
+}
+
+struct StuckBadge: View {
+    let state: String?
+    let startTime: String?
+
+    var body: some View {
+        HStack(spacing: 6) {
+            if let startTime = startTime {
+                Text("Since \(startTime)")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+
+            HStack(spacing: 4) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .font(.caption2)
+                Text(stateLabel)
+                    .font(.caption.bold())
+            }
+            .foregroundColor(.white)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(Color.red.opacity(0.85))
+            .cornerRadius(6)
+        }
+    }
+
+    private var stateLabel: String {
+        guard let state = state else { return "Stuck" }
+        if state.hasPrefix("U") {
+            return "Uninterruptible"
+        } else if state.hasPrefix("Z") {
+            return "Zombie"
+        }
+        return state
     }
 }

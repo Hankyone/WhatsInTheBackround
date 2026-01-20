@@ -27,7 +27,11 @@ final class ProcessListViewModel: ObservableObject {
     @AppStorage("hiddenSectionCollapsed") var hiddenSectionCollapsed: Bool = true
 
     private let scanner = PortScanner()
+    private let stuckScanner = StuckProcessScanner()
     private let killer = ProcessKiller()
+
+    @Published private(set) var stuckProcesses: [ListeningProcess] = []
+    @AppStorage("stuckSectionCollapsed") var stuckSectionCollapsed: Bool = false
 
     var currentGroupingMode: GroupingMode {
         get { GroupingMode(rawValue: groupingMode) ?? .flat }
@@ -107,7 +111,15 @@ final class ProcessListViewModel: ObservableObject {
     }
 
     var isEmpty: Bool {
-        userProcesses.isEmpty && systemProcesses.isEmpty && !isLoading
+        userProcesses.isEmpty && systemProcesses.isEmpty && stuckProcesses.isEmpty && !isLoading
+    }
+
+    var stuckProcessCount: Int {
+        filteredStuckProcesses.count
+    }
+
+    var filteredStuckProcesses: [ListeningProcess] {
+        applySearch(to: stuckProcesses)
     }
 
     var systemProcessCount: Int {
@@ -155,7 +167,11 @@ final class ProcessListViewModel: ObservableObject {
         errorMessage = nil
 
         do {
+            // Run port scan first
             processes = try await scanner.scan()
+
+            // Then run stuck scan separately
+            stuckProcesses = try await stuckScanner.scan()
         } catch {
             errorMessage = error.localizedDescription
             showError = true
