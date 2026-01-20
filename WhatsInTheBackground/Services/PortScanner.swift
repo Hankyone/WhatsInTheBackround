@@ -44,9 +44,10 @@ actor PortScanner {
                 return
             }
 
+            // Read data BEFORE waitUntilExit to avoid pipe buffer deadlock
+            let data = pipe.fileHandleForReading.readDataToEndOfFile()
             process.waitUntilExit()
 
-            let data = pipe.fileHandleForReading.readDataToEndOfFile()
             guard let output = String(data: data, encoding: .utf8) else {
                 continuation.resume(throwing: PortScannerError.parseError("Could not decode output"))
                 return
@@ -71,9 +72,10 @@ actor PortScanner {
             return nil
         }
 
+        // Read data BEFORE waitUntilExit to avoid pipe buffer deadlock
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
 
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
         return String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 

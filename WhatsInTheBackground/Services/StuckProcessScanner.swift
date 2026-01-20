@@ -29,9 +29,10 @@ actor StuckProcessScanner {
                 return
             }
 
-            process.waitUntilExit()
-
+            // Read data BEFORE waitUntilExit to avoid pipe buffer deadlock
+            // (ps aux can produce >64KB output, exceeding pipe buffer capacity)
             let data = pipe.fileHandleForReading.readDataToEndOfFile()
+            process.waitUntilExit()
             guard let output = String(data: data, encoding: .utf8) else {
                 continuation.resume(throwing: NSError(domain: "StuckProcessScanner", code: 1, userInfo: [NSLocalizedDescriptionKey: "Could not decode output"]))
                 return
