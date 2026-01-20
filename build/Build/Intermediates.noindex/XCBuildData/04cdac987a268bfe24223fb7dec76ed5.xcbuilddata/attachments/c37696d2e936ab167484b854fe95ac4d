@@ -1,0 +1,56 @@
+{
+  "" : {
+    "const-values" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground-primary.swiftconstvalues",
+    "dependencies" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground-primary.d",
+    "diagnostics" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground-primary.dia",
+    "emit-module-dependencies" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground-primary-emit-module.dia",
+    "pch" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground-primary.swiftdeps"
+  },
+  "/Users/hankyone/WhatsInTheBackround/WhatsInTheBackground/ContentView.swift" : {
+    "index-unit-output-path" : "/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ContentView.o"
+  },
+  "/Users/hankyone/WhatsInTheBackround/WhatsInTheBackground/Models/ListeningProcess.swift" : {
+    "index-unit-output-path" : "/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ListeningProcess.o",
+    "llvm-bc" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ListeningProcess.bc",
+    "object" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ListeningProcess.o"
+  },
+  "/Users/hankyone/WhatsInTheBackround/WhatsInTheBackground/Services/PortScanner.swift" : {
+    "index-unit-output-path" : "/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/PortScanner.o",
+    "llvm-bc" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/PortScanner.bc",
+    "object" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/PortScanner.o"
+  },
+  "/Users/hankyone/WhatsInTheBackround/WhatsInTheBackground/Services/ProcessKiller.swift" : {
+    "index-unit-output-path" : "/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ProcessKiller.o",
+    "llvm-bc" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ProcessKiller.bc",
+    "object" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ProcessKiller.o"
+  },
+  "/Users/hankyone/WhatsInTheBackround/WhatsInTheBackground/ViewModels/ProcessListViewModel.swift" : {
+    "index-unit-output-path" : "/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ProcessListViewModel.o",
+    "llvm-bc" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ProcessListViewModel.bc",
+    "object" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ProcessListViewModel.o"
+  },
+  "/Users/hankyone/WhatsInTheBackround/WhatsInTheBackground/Views/PortBadge.swift" : {
+    "index-unit-output-path" : "/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/PortBadge.o",
+    "llvm-bc" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/PortBadge.bc",
+    "object" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/PortBadge.o"
+  },
+  "/Users/hankyone/WhatsInTheBackround/WhatsInTheBackground/Views/ProcessRowView.swift" : {
+    "index-unit-output-path" : "/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ProcessRowView.o",
+    "llvm-bc" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ProcessRowView.bc",
+    "object" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/ProcessRowView.o"
+  },
+  "/Users/hankyone/WhatsInTheBackround/WhatsInTheBackground/WhatsInTheBackgroundApp.swift" : {
+    "index-unit-output-path" : "/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackgroundApp.o",
+    "llvm-bc" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackgroundApp.bc",
+    "object" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackgroundApp.o"
+  },
+  "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "index-unit-output-path" : "/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/GeneratedAssetSymbols.o"
+  }
+}

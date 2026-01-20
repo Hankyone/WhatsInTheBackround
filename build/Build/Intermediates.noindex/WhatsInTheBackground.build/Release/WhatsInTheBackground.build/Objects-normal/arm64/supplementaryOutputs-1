@@ -1,0 +1,12 @@
+{
+  "/Users/hankyone/WhatsInTheBackround/WhatsInTheBackground/WhatsInTheBackgroundApp.swift" : {
+    "abi-baseline-json" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground.abi.json",
+    "const-values" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground-primary.swiftconstvalues",
+    "dependencies" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground-primary.d",
+    "diagnostics" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground-primary.dia",
+    "objc-header" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground-Swift.h",
+    "swiftdoc" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground.swiftdoc",
+    "swiftmodule" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground.swiftmodule",
+    "swiftsourceinfo" : "/Users/hankyone/WhatsInTheBackround/build/Build/Intermediates.noindex/WhatsInTheBackground.build/Release/WhatsInTheBackground.build/Objects-normal/arm64/WhatsInTheBackground.swiftsourceinfo"
+  }
+}
